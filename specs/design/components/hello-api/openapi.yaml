@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: Hello API
+  version: 0.1.0
+  description: Minimal Hello World API.
+servers:
+  - url: /
+paths:
+  /hello:
+    get:
+      operationId: getHello
+      summary: Get a greeting message
+      responses:
+        '200':
+          description: Greeting returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Greeting'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /health:
+    get:
+      operationId: getHealth
+      summary: Health check
+      responses:
+        '200':
+          description: Service is alive and ready
+components:
+  schemas:
+    Greeting:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          description: Friendly greeting text
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: integer
+          description: HTTP or application error code
+        message:
+          type: string
+          description: short human-readable label
+        description:
+          type: string
+          description: detailed explanation
+        moreInfo:
+          type: string
+          description: URI to documentation

@@ -1,0 +1,12 @@
+{
+  "name": "hello-api",
+  "type": "service",
+  "version": "0.1.0",
+  "language": "Go",
+  "buildpack": "docker",
+  "appPath": "hello-api",
+  "entrypoint": "deployment/service",
+  "exposure": "internet",
+  "dependencies": [],
+  "description": "Minimal Go HTTP service exposing a public GET /hello greeting endpoint and a GET /health liveness endpoint, with JSON error bodies for 404/500 responses. Requires no authentication and has no persistence or dependencies on other components."
+}
