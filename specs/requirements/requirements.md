@@ -18,12 +18,12 @@ reachable.
 #### Acceptance Criteria
 
 1. WHEN a client sends a `GET` request to `/hello` THEN the system SHALL
-   respond with HTTP status `200 OK`.
+ respond with HTTP status `200 OK`.
 2. WHEN a client sends a `GET` request to `/hello` THEN the system SHALL
-   return a JSON body containing a greeting message (e.g.
-   `{ "message": "Hello, World!" }`).
+ return a JSON body containing a greeting message (e.g.
+ `{ "message": "Hello, World!" }`).
 3. WHEN the response is returned THEN the system SHALL set the
-   `Content-Type` header to `application/json`.
+ `Content-Type` header to `application/json`.
 
 ### Requirement 2: Health Check
 
@@ -33,9 +33,9 @@ that I can verify the service is alive and ready to serve traffic.
 #### Acceptance Criteria
 
 1. WHEN a client sends a `GET` request to `/health` THEN the system SHALL
-   respond with HTTP status `200 OK`.
+ respond with HTTP status `200 OK`.
 2. WHEN the service is unavailable or not fully started THEN the system
-   SHALL NOT return a successful health check response.
+ SHALL NOT return a successful health check response.
 
 ### Requirement 3: Public Access
 
@@ -46,9 +46,9 @@ demonstrate.
 #### Acceptance Criteria
 
 1. WHEN a client calls `/hello` without any credentials THEN the system
-   SHALL process the request successfully.
+ SHALL process the request successfully.
 2. The system SHALL NOT require an API key, token, or login to access the
-   `/hello` endpoint.
+ `/hello` endpoint.
 
 ### Requirement 4: Error Handling
 
@@ -58,6 +58,7 @@ responses, so that I can handle unexpected situations gracefully.
 #### Acceptance Criteria
 
 1. WHEN a client requests an undefined route THEN the system SHALL respond
-   with HTTP status `404 Not Found` and a JSON error body.
+ with HTTP status `404 Not Found` and a JSON error body.
 2. WHEN an unexpected server error occurs THEN the system SHALL respond with
-   HTTP status `500 Internal Server Error` and a JSON error body.
+ HTTP status `500 Internal Server Error` and a JSON error body.
+
